@@ -1,0 +1,21 @@
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
+import RootLayout from './components/root/RootLayout'
+import Home from './pages/Home'
+import About from './pages/About'
+
+let routing = createBrowserRouter(createRoutesFromElements(
+  <Route element={<RootLayout/>}>
+    <Route path='/' element={<Home/>}></Route>
+    <Route path='/about' element={<About/>}></Route>
+  </Route>
+))
+function App() {
+
+  return (
+    <>
+      <RouterProvider router={routing}></RouterProvider>
+    </>
+  )
+}
+
+export default App
